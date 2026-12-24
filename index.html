@@ -298,6 +298,29 @@
       cursor: wait;
     }
 
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 260px;
+      background: transparent;
+      color: var(--text-main);
+      border: 1px solid rgba(30, 36, 43, 0.2);
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(30, 36, 43, 0.05);
+    }
+
     .hero-price-note {
       font-size: 12px;
       color: var(--text-muted);
@@ -838,6 +861,11 @@
       color: #2E6F40;
       margin-top: 8px;
       min-height: 18px;
+      line-height: 1.4;
+    }
+
+    .upload-status.error {
+      color: #B42318;
     }
 
     /* ===== FAQ ===== */
@@ -1343,8 +1371,9 @@
             <label for="receipt-file" style="text-align:center; margin-bottom:10px;">Прикрепить скриншот чека</label>
             <input type="file" id="receipt-file" accept="image/*" />
             <div class="upload-status" id="upload-status"></div>
+            <button type="button" class="btn-primary" id="upload-receipt-btn" style="display:none; max-width:260px; margin:12px auto 0; padding:12px 22px; font-size:13px;">ОТПРАВИТЬ ЧЕК</button>
           </div>
-          <button type="button" class="btn-primary" id="back-to-form" style="max-width:260px;">Вернуться к форме</button>
+          <button type="button" class="btn-secondary" id="back-to-form">Вернуться к форме</button>
         </div>
       </div>
 
@@ -1597,13 +1626,17 @@
       }
     });
 
-    // Отправка заявки в Google Таблицу
-    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby09kxG2drIAnSWhj20zBECvPeKn5ye7tWJfFdzdM_TeUrdnQ29EL-4-hboFmpJTlDw/exec';
+    // Отправка заявки и чека в Google Таблицу + Google Диск
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwnGvgrF4WWX5J8JAzB4u2ktbrY0CzFXmJTEgcwYahk5Rpv1Q39Cv41OdkTquhs0LIf/exec';
     const form = document.getElementById('booking-form');
     const thankYou = document.getElementById('thank-you');
     const backBtn = document.getElementById('back-to-form');
     const receiptInput = document.getElementById('receipt-file');
+    const uploadBtn = document.getElementById('upload-receipt-btn');
     const uploadStatus = document.getElementById('upload-status');
+
+    let lastPhone = '';
+    let lastEmail = '';
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -1612,9 +1645,20 @@
       submitBtn.disabled = true;
       submitBtn.textContent = 'Отправляем...';
 
+      lastPhone = document.getElementById('phone').value.trim();
+      lastEmail = document.getElementById('email').value.trim();
+
+      const params = new URLSearchParams();
+      params.append('parentName', document.getElementById('parent-name').value.trim());
+      params.append('childName', document.getElementById('child-name').value.trim());
+      params.append('childAge', document.getElementById('child-age').value.trim());
+      params.append('phone', lastPhone);
+      params.append('email', lastEmail);
+      params.append('giveaway', document.getElementById('giveaway-checkbox').checked ? 'on' : 'off');
+
       fetch(SCRIPT_URL, {
         method: 'POST',
-        body: new FormData(form),
+        body: params,
         mode: 'no-cors'
       })
         .then(() => {
@@ -1637,7 +1681,62 @@
 
     receiptInput.addEventListener('change', (e) => {
       const file = e.target.files[0];
-      uploadStatus.textContent = file ? `Файл выбран: ${file.name}` : '';
+      uploadStatus.classList.remove('error');
+      if (file) {
+        uploadStatus.textContent = `Файл выбран: ${file.name}`;
+        uploadBtn.style.display = 'inline-flex';
+      } else {
+        uploadStatus.textContent = '';
+        uploadBtn.style.display = 'none';
+      }
+    });
+
+    uploadBtn.addEventListener('click', () => {
+      const file = receiptInput.files[0];
+      if (!file) return;
+
+      uploadBtn.disabled = true;
+      uploadBtn.textContent = 'ЗАГРУЖАЕМ...';
+      uploadStatus.classList.remove('error');
+      uploadStatus.textContent = 'Отправляем чек...';
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const base64Data = reader.result.split(',')[1];
+        const params = new URLSearchParams();
+        params.append('action', 'uploadReceipt');
+        params.append('fileName', file.name);
+        params.append('mimeType', file.type || 'image/jpeg');
+        params.append('fileData', base64Data);
+        params.append('phone', lastPhone);
+        params.append('email', lastEmail);
+
+        fetch(SCRIPT_URL, {
+          method: 'POST',
+          body: params,
+          mode: 'no-cors'
+        })
+          .then(() => {
+            uploadBtn.style.display = 'none';
+            uploadBtn.disabled = false;
+            uploadBtn.textContent = 'ОТПРАВИТЬ ЧЕК';
+            receiptInput.value = '';
+            uploadStatus.textContent = '✓ Чек отправлен! Ссылка сохранена в заявке.';
+          })
+          .catch(() => {
+            uploadBtn.disabled = false;
+            uploadBtn.textContent = 'ОТПРАВИТЬ ЧЕК';
+            uploadStatus.classList.add('error');
+            uploadStatus.textContent = 'Не удалось отправить чек. Попробуй ещё раз или скинь его в VK.';
+          });
+      };
+      reader.onerror = () => {
+        uploadBtn.disabled = false;
+        uploadBtn.textContent = 'ОТПРАВИТЬ ЧЕК';
+        uploadStatus.classList.add('error');
+        uploadStatus.textContent = 'Не удалось прочитать файл.';
+      };
+      reader.readAsDataURL(file);
     });
   </script>
 </body>
