@@ -100,7 +100,7 @@
       padding: 22px;
     }
 
-    /* ===== HERO (Экран 1 — 1в1 по макету) ===== */
+    /* ===== HERO ===== */
     .hero {
       position: relative;
       overflow: hidden;
@@ -330,7 +330,7 @@
       background: #ECE6DE;
     }
 
-    /* ===== PROGRAM (Экран 2 — 2x2 по макету) ===== */
+    /* ===== PROGRAM ===== */
     .utp-box {
       display: flex;
       align-items: flex-start;
@@ -411,7 +411,7 @@
       line-height: 1.4;
     }
 
-    /* ===== TRAINERS (Экран 3) ===== */
+    /* ===== TRAINERS ===== */
     .trainers-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -483,7 +483,7 @@
       align-self: flex-start;
     }
 
-    /* ===== SAFETY (Экран 4 — без обрезки + клик для увеличения) ===== */
+    /* ===== SAFETY ===== */
     .safety-card {
       display: flex;
       gap: 20px;
@@ -570,7 +570,7 @@
       margin-bottom: 1px;
     }
 
-    /* ===== PRICING & FORM (Экран 5 — 1в1 по нижнему скрину) ===== */
+    /* ===== PRICING ===== */
     .price-card {
       margin-bottom: 18px;
     }
@@ -597,6 +597,115 @@
       line-height: 1.45;
     }
 
+    /* ===== РОЗЫГРЫШ VK ===== */
+    .giveaway-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      padding: 22px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .giveaway-title {
+      font-size: clamp(24px, 5vw, 30px);
+      line-height: 1.15;
+      margin-bottom: 14px;
+      color: #201C18;
+    }
+
+    .giveaway-check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: #FFFFFF;
+      border: 1px solid rgba(30, 36, 43, 0.14);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-main);
+      margin-bottom: 14px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .giveaway-check input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    .giveaway-inner {
+      background: #FFFFFF;
+      border: 1px solid rgba(200, 162, 106, 0.45);
+      border-radius: var(--radius-md);
+      padding: 18px 16px;
+    }
+
+    .giveaway-badge {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .giveaway-inner p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    .giveaway-highlight {
+      font-size: 13px;
+      color: var(--text-main);
+      margin-bottom: 14px !important;
+    }
+
+    .btn-vk {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      background: linear-gradient(180deg, #8EA3B8 0%, #6F869D 100%);
+      color: #FFFFFF;
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 8px 18px rgba(111, 134, 157, 0.25);
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-vk:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    .btn-vk small {
+      font-size: 11px;
+      font-weight: 400;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    .giveaway-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 12px;
+      line-height: 1.4;
+    }
+
+    /* ===== FORM ===== */
     .form-title {
       font-size: 26px;
       margin-bottom: 16px;
@@ -723,7 +832,7 @@
       min-height: 18px;
     }
 
-    /* ===== FAQ (5 чистых свёрнутых спойлеров) ===== */
+    /* ===== FAQ ===== */
     .faq-section {
       margin-top: 32px;
     }
@@ -786,7 +895,7 @@
       margin-top: 8px;
     }
 
-    /* ===== FOOTER (1в1 по нижнему скрину) ===== */
+    /* ===== FOOTER ===== */
     footer {
       text-align: center;
       padding: 26px 18px 40px;
@@ -824,7 +933,7 @@
       text-decoration: underline;
     }
 
-    /* ===== MODALS (Условия + Лайтбокс фото) ===== */
+    /* ===== MODALS ===== */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -888,7 +997,6 @@
       padding-left: 18px;
     }
 
-    /* Лайтбокс */
     .lightbox-box {
       position: relative;
       max-width: 92vw;
@@ -1077,7 +1185,7 @@
     </div>
   </section>
 
-  <!-- ЭКРАН 4: ФОРМА ОДЕЖДЫ (не обрезается + зум по клику) -->
+  <!-- ЭКРАН 4: ФОРМА ОДЕЖДЫ -->
   <section id="safety">
     <div class="container">
       <h2 class="section-title">Форма одежды<br>и техника безопасности</h2>
@@ -1106,7 +1214,7 @@
     </div>
   </section>
 
-  <!-- ЭКРАН 5: СТОИМОСТЬ, ЗАПИСЬ И FAQ -->
+  <!-- ЭКРАН 5: СТОИМОСТЬ, РОЗЫГРЫШ VK, ЗАПИСЬ И FAQ -->
   <section id="booking">
     <div class="container">
       <h2 class="section-title">Стоимость и запись</h2>
@@ -1130,6 +1238,32 @@
         </p>
       </div>
 
+      <!-- РОЗЫГРЫШ В VK -->
+      <div class="giveaway-card">
+        <h3 class="giveaway-title">✦ Розыгрыш бесплатного<br>места в VK!</h3>
+
+        <label class="giveaway-check">
+          <input type="checkbox" name="giveaway" id="giveaway-checkbox" form="booking-form" />
+          <span>Участвую в розыгрыше ВКонтакте</span>
+        </label>
+
+        <div class="giveaway-inner">
+          <div class="giveaway-badge">ВЫИГРАЙТЕ БЕСПЛАТНОЕ УЧАСТИЕ!</div>
+          <p>В нашем сообществе VK проходит розыгрыш бесплатного места на мастер-класс!</p>
+          <p class="giveaway-highlight">
+            Запишитесь сейчас, чтобы точно занять место в группе. Если вы выиграете в розыгрыше — мы полностью вернём вам оплату (100% возврат средств)!
+          </p>
+          <a href="https://vk.com/maritm_vrn" target="_blank" rel="noopener" class="btn-vk">
+            <span>Перейти к розыгрышу в VK →</span>
+            <small>vk.com/maritm_vrn</small>
+          </a>
+          <p class="giveaway-note">
+            Итоги розыгрыша подведём в сообществе. Количество мест ограничено, бронь гарантирует участие.
+          </p>
+        </div>
+      </div>
+
+      <!-- ФОРМА ЗАПИСИ -->
       <div class="card">
         <form id="booking-form">
           <h3 class="form-title">Запись на мастер-класс</h3>
@@ -1191,7 +1325,7 @@
         </div>
       </div>
 
-      <!-- ЧАСТЫЕ ВОПРОСЫ (5 свёрнутых спойлеров) -->
+      <!-- ЧАСТЫЕ ВОПРОСЫ (7 свёрнутых спойлеров) -->
       <div class="faq-section">
         <h2 class="section-title" style="margin-bottom:18px;">Частые вопросы</h2>
         <div class="faq-list">
@@ -1243,6 +1377,26 @@
             <div class="faq-answer">
               <p>100% предоплата фиксирует место в группе. Если планы изменятся — вы можете бесплатно передать место другому ребёнку или перенести оплату на следующий поток, предупредив нас не позднее чем за 24 часа до начала МК (до 7 января, 18:00).</p>
               <p>При запросе возврата деньги возвращаются на ту же карту или по СБП в течение 3 рабочих дней, за вычетом фактически понесённых расходов по заявке (банковские комиссии и уже напечатанные именные материалы).</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Что делать, если я оплатил(а), а потом выиграл(а) место в розыгрыше VK?</span>
+              <span class="faq-icon">+</span>
+            </summary>
+            <div class="faq-answer">
+              Мы оформим полный возврат стоимости билета на вашу карту / по СБП в течение 3 рабочих дней и аннулируем чек.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>До какого момента действует цена 3 000 ₽?</span>
+              <span class="faq-icon">+</span>
+            </summary>
+            <div class="faq-answer">
+              Цена фиксируется по дате оплаты, а не брони. Оплата до 7 января включительно — 3 000 ₽, в день МК (8 января) — 3 500 ₽ при наличии свободных мест.
             </div>
           </details>
         </div>
@@ -1435,4 +1589,3 @@
   </script>
 </body>
 </html>
-```[cite: 13, 21, 22]
