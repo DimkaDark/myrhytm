@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Свой первый трюк на воздушном кольце — Студия «МаРИТМ»</title>
+  <title>Твой первый трюк на воздушном кольце — Студия «МаРИТМ»</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -14,16 +14,19 @@
     :root {
       --bg-card: #FAF7F2;
       --bg-white: #FFFFFF;
-      --grad-top: #F7DFC7;
-      --grad-mid: #F6EFE6;
-      --grad-bottom: #DAE9F6;
+      --grad-top: #F2CEAB;
+      --grad-mid: #F5EBDD;
+      --grad-sky: #DCECF9;
+      --grad-bottom: #BDD8F1;
       --accent: #1E242B;
       --accent-hover: #2E3742;
       --text-main: #1E242B;
       --text-muted: #555E68;
       --gold: #C8A26A;
+      --gold-dark: #9B743D;
+      --vk-accent: #4A76A8;
       --border-soft: rgba(30, 36, 43, 0.08);
-      --shadow-soft: 0 12px 32px rgba(30, 36, 43, 0.06);
+      --shadow-soft: 0 12px 32px rgba(30, 36, 43, 0.07);
       --radius-lg: 22px;
       --radius-md: 16px;
       --radius-sm: 12px;
@@ -43,22 +46,54 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--text-main);
       background:
-        radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.55) 0%, transparent 28%),
-        radial-gradient(circle at 88% 14%, rgba(255, 255, 255, 0.5) 0%, transparent 30%),
-        linear-gradient(180deg, var(--grad-top) 0%, var(--grad-mid) 36%, #EEF4F9 70%, var(--grad-bottom) 100%);
+        radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.65) 0%, transparent 32%),
+        radial-gradient(circle at 88% 18%, rgba(255, 255, 255, 0.6) 0%, transparent 34%),
+        radial-gradient(circle at 15% 65%, rgba(255, 255, 255, 0.45) 0%, transparent 35%),
+        linear-gradient(180deg, var(--grad-top) 0%, var(--grad-mid) 28%, var(--grad-sky) 65%, var(--grad-bottom) 100%);
       line-height: 1.48;
       min-height: 100vh;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Красивый снег по всей странице */
+    /* Фоновые облачка по всей странице (лёгкие, без нагрузки на мобилки) */
+    .bg-clouds {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-cloud {
+      position: absolute;
+      fill: #FFFFFF;
+      opacity: 0.42;
+      filter: drop-shadow(0 8px 18px rgba(30, 36, 43, 0.03));
+      animation: floatCloud 18s ease-in-out infinite;
+    }
+
+    .bg-cloud.c1 { width: 220px; top: 4%; left: -50px; opacity: 0.5; animation-duration: 22s; }
+    .bg-cloud.c2 { width: 170px; top: 14%; right: -30px; opacity: 0.45; animation-duration: 19s; animation-delay: -4s; }
+    .bg-cloud.c3 { width: 240px; top: 28%; left: -70px; opacity: 0.36; animation-duration: 25s; animation-delay: -9s; }
+    .bg-cloud.c4 { width: 190px; top: 44%; right: -45px; opacity: 0.4; animation-duration: 21s; animation-delay: -2s; }
+    .bg-cloud.c5 { width: 150px; top: 58%; left: 4%; opacity: 0.34; animation-duration: 24s; animation-delay: -7s; }
+    .bg-cloud.c6 { width: 230px; top: 72%; right: -60px; opacity: 0.38; animation-duration: 20s; animation-delay: -5s; }
+    .bg-cloud.c7 { width: 180px; top: 86%; left: -35px; opacity: 0.42; animation-duration: 23s; animation-delay: -11s; }
+
+    @keyframes floatCloud {
+      0%, 100% { transform: translateX(0) translateY(0); }
+      50% { transform: translateX(18px) translateY(-6px); }
+    }
+
+    /* Красивый заметный снег по всей странице */
     #snow-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 50;
+      z-index: 40;
     }
 
     h1, h2, h3, .serif {
@@ -78,13 +113,13 @@
       margin: 0 auto;
       padding: 0 18px;
       position: relative;
-      z-index: 1;
+      z-index: 2;
     }
 
     section {
       padding: 34px 0;
       position: relative;
-      z-index: 1;
+      z-index: 2;
     }
 
     .section-title {
@@ -101,14 +136,15 @@
     }
 
     .title-swirl svg {
-      width: 140px;
+      width: 150px;
       height: 16px;
-      opacity: 0.75;
+      opacity: 0.85;
     }
 
     .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-soft);
       padding: 22px;
@@ -118,7 +154,7 @@
     .hero {
       position: relative;
       padding: 20px 0 36px;
-      z-index: 1;
+      z-index: 2;
     }
 
     .hero .container {
@@ -139,7 +175,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 18px 22px;
+      padding: 18px 20px;
       text-decoration: none;
       color: var(--text-main);
       flex: 1 1 0;
@@ -201,7 +237,7 @@
 
     .address-pill {
       display: inline-block;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       border: 1px solid var(--border-soft);
       border-radius: 999px;
       padding: 5px 14px;
@@ -209,23 +245,28 @@
       font-weight: 500;
       color: var(--text-main);
       box-shadow: 0 4px 12px rgba(30, 36, 43, 0.05);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
+    /* Бейдж строго в одну строку без съезда звёздочки */
     .hero-eyebrow {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid var(--border-soft);
+      white-space: nowrap;
+      max-width: 100%;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(200, 162, 106, 0.35);
       border-radius: 999px;
       padding: 6px 14px;
-      font-size: 10.5px;
+      font-size: clamp(9.5px, 2.7vw, 11px);
       font-weight: 600;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: #6B6258;
+      color: #5E5346;
       margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(200, 162, 106, 0.12);
     }
 
     .hero h1 {
@@ -246,11 +287,11 @@
       width: 100%;
       max-width: 390px;
       margin: 0 auto 18px;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(200, 162, 106, 0.3);
       border-radius: 16px;
       padding: 14px 18px;
-      box-shadow: 0 8px 24px rgba(30, 36, 43, 0.06);
+      box-shadow: 0 10px 26px rgba(30, 36, 43, 0.07);
     }
 
     .hero-date-main {
@@ -336,20 +377,21 @@
     }
 
     .hero-chip {
-      background: rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.88);
       border: 1px solid var(--border-soft);
       border-radius: 999px;
-      padding: 5px 12px;
+      padding: 6px 13px;
       font-size: 11.5px;
-      color: #4D4842;
+      color: #3E3A35;
       font-weight: 500;
+      box-shadow: 0 4px 10px rgba(30, 36, 43, 0.04);
     }
 
     .hero-photo-frame {
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.9);
       padding: 10px;
       border-radius: 26px;
-      box-shadow: 0 16px 40px rgba(30, 36, 43, 0.08);
+      box-shadow: 0 16px 40px rgba(30, 36, 43, 0.09);
       border: 1px solid rgba(255, 255, 255, 0.95);
     }
 
@@ -366,17 +408,17 @@
       display: flex;
       align-items: flex-start;
       gap: 12px;
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px solid var(--border-soft);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(252, 246, 236, 0.96) 100%);
+      border: 1px solid rgba(200, 162, 106, 0.45);
       border-radius: var(--radius-md);
       padding: 16px 18px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       box-shadow: var(--shadow-soft);
     }
 
     .utp-icon {
       color: var(--gold);
-      font-size: 20px;
+      font-size: 22px;
       line-height: 1.1;
       flex-shrink: 0;
     }
@@ -399,11 +441,11 @@
     }
 
     .step-card {
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.95);
       border-radius: var(--radius-md);
       padding: 16px 14px;
-      box-shadow: 0 6px 20px rgba(30, 36, 43, 0.04);
+      box-shadow: 0 6px 20px rgba(30, 36, 43, 0.05);
     }
 
     .step-head {
@@ -418,7 +460,7 @@
       height: 30px;
       border-radius: 50%;
       background: #F4EFE8;
-      border: 1px solid rgba(30, 36, 43, 0.08);
+      border: 1px solid rgba(200, 162, 106, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -456,8 +498,8 @@
     }
 
     .trainer-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
+      background: rgba(250, 247, 242, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.9);
       border-radius: var(--radius-lg);
       padding: 14px;
       box-shadow: var(--shadow-soft);
@@ -506,10 +548,10 @@
       font-size: 11px;
       font-weight: 500;
       color: var(--text-main);
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.95);
       border: 1px solid var(--border-soft);
       border-radius: 999px;
-      padding: 4px 10px;
+      padding: 4px 11px;
       text-decoration: none;
       align-self: flex-start;
     }
@@ -591,7 +633,7 @@
       position: absolute;
       left: 0;
       top: 0;
-      color: var(--text-main);
+      color: var(--gold-dark);
       font-weight: 700;
     }
 
@@ -616,22 +658,45 @@
     }
 
     .price-amount {
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 700;
       color: var(--text-main);
     }
 
     .price-note {
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--text-muted);
       margin-top: 10px;
-      line-height: 1.45;
+      line-height: 1.48;
     }
 
-    /* ===== РОЗЫГРЫШ VK ===== */
+    .terms-chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 14px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--gold);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(200, 162, 106, 0.16);
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .terms-chip-btn:hover {
+      background: #FCF6EC;
+      transform: translateY(-1px);
+    }
+
+    /* ===== РОЗЫГРЫШ В ВК ===== */
     .giveaway-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
+      background: rgba(250, 247, 242, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.9);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-soft);
       padding: 22px;
@@ -640,35 +705,10 @@
     }
 
     .giveaway-title {
-      font-size: clamp(24px, 5vw, 30px);
+      font-size: clamp(23px, 5vw, 29px);
       line-height: 1.15;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       color: #201C18;
-    }
-
-    .giveaway-check {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      background: #FFFFFF;
-      border: 1px solid rgba(30, 36, 43, 0.14);
-      border-radius: var(--radius-sm);
-      padding: 10px 14px;
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--text-main);
-      margin-bottom: 14px;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .giveaway-check input {
-      width: 16px;
-      height: 16px;
-      accent-color: var(--gold);
-      cursor: pointer;
     }
 
     .giveaway-inner {
@@ -678,61 +718,70 @@
       padding: 18px 16px;
     }
 
-    .giveaway-badge {
-      font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      color: var(--text-main);
-      margin-bottom: 8px;
-    }
-
     .giveaway-inner p {
       font-size: 13px;
       color: var(--text-muted);
       line-height: 1.45;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
-    .giveaway-highlight {
-      font-size: 13px;
-      color: var(--text-main);
-      margin-bottom: 14px !important;
-    }
-
-    .btn-vk {
+    /* Аккуратная кнопка-чип ВК */
+    .btn-vk-chip {
       display: inline-flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      width: 100%;
-      background: linear-gradient(180deg, #8EA3B8 0%, #6F869D 100%);
-      color: #FFFFFF;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: #EDF3F9;
+      border: 1px solid rgba(74, 118, 168, 0.35);
+      color: #2F5580;
       text-decoration: none;
-      border-radius: var(--radius-sm);
-      padding: 12px 18px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
-      box-shadow: 0 8px 18px rgba(111, 134, 157, 0.25);
-      transition: opacity 0.2s ease, transform 0.15s ease;
+      transition: background 0.2s ease, transform 0.15s ease;
     }
 
-    .btn-vk:hover {
-      opacity: 0.94;
+    .btn-vk-chip:hover {
+      background: #E1ECF6;
       transform: translateY(-1px);
     }
 
-    .btn-vk small {
-      font-size: 11px;
+    .btn-vk-chip span {
       font-weight: 400;
-      opacity: 0.9;
-      margin-top: 2px;
+      opacity: 0.8;
+      font-size: 12px;
+    }
+
+    .giveaway-check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: #FAF7F2;
+      border: 1px solid rgba(30, 36, 43, 0.14);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-main);
+      margin-top: 14px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .giveaway-check input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--gold-dark);
+      cursor: pointer;
     }
 
     .giveaway-note {
       font-size: 11px;
       color: var(--text-muted);
-      margin-top: 12px;
+      margin-top: 10px;
       line-height: 1.4;
     }
 
@@ -785,11 +834,74 @@
       border-color: var(--accent);
     }
 
+    /* Переключатель способа оплаты */
+    .payment-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 400px) {
+      .payment-toggle {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .payment-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 12px;
+      background: #FFFFFF;
+      border: 1.5px solid rgba(30, 36, 43, 0.14);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-main);
+      cursor: pointer;
+      margin-bottom: 0;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .payment-option input[type="radio"] {
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .payment-option.active {
+      border-color: var(--accent);
+      background: #F4EFE8;
+    }
+
+    .cash-notice {
+      display: none;
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: #FCF6EC;
+      border: 1px solid rgba(200, 162, 106, 0.45);
+      font-size: 12.5px;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    .cash-notice.visible {
+      display: block;
+    }
+
+    .cash-notice a {
+      color: #2F5580;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
     .checkbox-label {
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--text-muted);
       cursor: pointer;
       margin: 14px 0 18px;
@@ -805,8 +917,10 @@
     }
 
     .terms-link {
-      color: var(--text-main);
+      color: var(--gold-dark);
+      font-weight: 600;
       text-decoration: underline;
+      text-underline-offset: 2px;
       cursor: pointer;
     }
 
@@ -825,6 +939,7 @@
 
     .form-hint a {
       color: var(--text-main);
+      font-weight: 500;
     }
 
     .thank-you {
@@ -846,6 +961,12 @@
       font-size: 14px;
       color: var(--text-muted);
       margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .thank-you a {
+      color: #2F5580;
+      font-weight: 600;
     }
 
     .upload-box {
@@ -881,10 +1002,10 @@
 
     .faq-item {
       width: 100%;
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.95);
       border-radius: var(--radius-md);
-      box-shadow: 0 4px 16px rgba(30, 36, 43, 0.04);
+      box-shadow: 0 4px 16px rgba(30, 36, 43, 0.05);
       overflow: hidden;
     }
 
@@ -931,6 +1052,24 @@
       margin-top: 8px;
     }
 
+    .faq-answer a {
+      color: #2F5580;
+      font-weight: 500;
+    }
+
+    .adults-note {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .adults-note a {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
     /* ===== FOOTER ===== */
     footer {
       text-align: center;
@@ -938,7 +1077,7 @@
       font-size: 12px;
       color: var(--text-muted);
       position: relative;
-      z-index: 1;
+      z-index: 2;
     }
 
     .footer-badges {
@@ -951,7 +1090,7 @@
     }
 
     .footer-pill {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       border: 1px solid var(--border-soft);
       border-radius: 999px;
       padding: 6px 16px;
@@ -971,11 +1110,19 @@
       text-decoration: underline;
     }
 
+    .footer-adults {
+      max-width: 440px;
+      margin: 12px auto 0;
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
     .footer-dev {
       margin-top: 10px;
       font-size: 11px;
       color: var(--text-muted);
-      opacity: 0.85;
+      opacity: 0.9;
     }
 
     .footer-dev a {
@@ -1047,6 +1194,11 @@
       padding-left: 18px;
     }
 
+    .modal-box a {
+      color: #2F5580;
+      font-weight: 500;
+    }
+
     .lightbox-box {
       position: relative;
       max-width: 92vw;
@@ -1085,6 +1237,17 @@
 </head>
 <body>
 
+  <!-- Фоновые воздушные облачка -->
+  <div class="bg-clouds" aria-hidden="true">
+    <svg class="bg-cloud c1" viewBox="0 0 240 100"><path d="M40,86 C15,86 4,68 14,50 C6,34 22,16 42,22 C56,6 92,2 114,18 C140,4 176,10 192,26 C218,22 238,40 232,62 C228,80 208,86 186,86 Z"/></svg>
+    <svg class="bg-cloud c2" viewBox="0 0 240 100"><path d="M38,84 C14,84 4,66 12,48 C4,32 20,16 40,22 C54,6 88,4 110,18 C134,6 170,10 186,26 C212,20 236,38 230,60 C226,78 206,84 182,84 Z"/></svg>
+    <svg class="bg-cloud c3" viewBox="0 0 240 100"><path d="M42,86 C16,86 4,68 14,50 C6,34 24,18 44,24 C58,8 94,4 116,18 C142,6 176,12 194,28 C218,24 238,42 232,62 C228,80 206,86 184,86 Z"/></svg>
+    <svg class="bg-cloud c4" viewBox="0 0 240 100"><path d="M40,86 C15,86 4,68 14,50 C6,34 22,16 42,22 C56,6 92,2 114,18 C140,4 176,10 192,26 C218,22 238,40 232,62 C228,80 208,86 186,86 Z"/></svg>
+    <svg class="bg-cloud c5" viewBox="0 0 240 100"><path d="M38,84 C14,84 4,66 12,48 C4,32 20,16 40,22 C54,6 88,4 110,18 C134,6 170,10 186,26 C212,20 236,38 230,60 C226,78 206,84 182,84 Z"/></svg>
+    <svg class="bg-cloud c6" viewBox="0 0 240 100"><path d="M42,86 C16,86 4,68 14,50 C6,34 24,18 44,24 C58,8 94,4 116,18 C142,6 176,12 194,28 C218,24 238,42 232,62 C228,80 206,86 184,86 Z"/></svg>
+    <svg class="bg-cloud c7" viewBox="0 0 240 100"><path d="M40,86 C15,86 4,68 14,50 C6,34 22,16 42,22 C56,6 92,2 114,18 C140,4 176,10 192,26 C218,22 238,40 232,62 C228,80 208,86 186,86 Z"/></svg>
+  </div>
+
   <!-- Снег на всей странице -->
   <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
@@ -1095,7 +1258,7 @@
       <div class="top-clouds">
         <a class="cloud-badge" href="https://vk.ru/psvgvoronezh" target="_blank" rel="noopener">
           <svg class="cloud-bg" viewBox="0 0 280 96" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M40,84 C15,84 4,68 12,50 C2,36 16,18 36,22 C44,6 76,2 96,16 C116,4 156,4 176,18 C202,6 236,16 238,34 C266,32 278,54 262,72 C252,84 228,84 210,84 Z" fill="#FFFFFF" fill-opacity="0.93"/>
+            <path d="M40,84 C15,84 4,68 12,50 C2,36 16,18 36,22 C44,6 76,2 96,16 C116,4 156,4 176,18 C202,6 236,16 238,34 C266,32 278,54 262,72 C252,84 228,84 210,84 Z" fill="#FFFFFF" fill-opacity="0.95"/>
           </svg>
           <span class="cloud-content">
             <img src="img/logo-federation.webp" alt="Федерация пилонного спорта и воздушной гимнастики ВО" onerror="this.style.display='none'" />
@@ -1108,7 +1271,7 @@
 
         <a class="cloud-badge" href="https://vk.me/maritm_vrn" target="_blank" rel="noopener">
           <svg class="cloud-bg" viewBox="0 0 250 96" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M36,84 C14,84 4,66 14,48 C6,32 22,16 42,22 C54,6 88,2 108,16 C132,4 168,8 184,22 C210,14 242,28 238,50 C250,68 236,84 210,84 Z" fill="#FFFFFF" fill-opacity="0.93"/>
+            <path d="M36,84 C14,84 4,66 14,48 C6,32 22,16 42,22 C54,6 88,2 108,16 C132,4 168,8 184,22 C210,14 242,28 238,50 C250,68 236,84 210,84 Z" fill="#FFFFFF" fill-opacity="0.95"/>
           </svg>
           <span class="cloud-content">
             <img src="img/logo-maritm.webp" alt="Студия МаРИТМ" onerror="this.style.display='none'" />
@@ -1122,8 +1285,8 @@
 
       <div class="address-pill">Воронеж • ЖМ Олимпийский, д. 10</div>
 
-      <div class="hero-eyebrow">✦ Открытый мастер-класс • для детей 5–10 лет ✦</div>
-      <h1>Свой первый трюк<br>на воздушном кольце</h1>
+      <div class="hero-eyebrow">✦ ОТКРЫТЫЙ МАСТЕР-КЛАСС • ДЛЯ ДЕТЕЙ 5–10 ЛЕТ</div>
+      <h1>Твой первый трюк<br>на воздушном кольце</h1>
       <p class="hero-subtitle">
         Разберём базовые элементы, безопасные крутки и простые парные трюки в дуэте. С нуля, под бережным присмотром двух тренеров Федерации.
       </p>
@@ -1135,12 +1298,12 @@
         </div>
       </div>
 
-      <a href="#booking" class="btn-primary">Записаться — 3 000 ₽</a>
-      <div class="hero-price-note">до 7 января • далее 3 500 ₽</div>
+      <a href="#booking" class="btn-primary">ЗАПИСАТЬСЯ — 3 000 ₽</a>
+      <div class="hero-price-note">до 7 января, 20:00 • далее 3 500 ₽</div>
 
       <div class="hero-chips">
         <span class="hero-chip">✓ Сертификат каждому</span>
-        <span class="hero-chip">✓ Фото и видео в дуэтах</span>
+        <span class="hero-chip">✓ Съёмка дуэтов на телефон</span>
       </div>
 
       <div class="hero-photo-frame">
@@ -1150,13 +1313,13 @@
     </div>
   </header>
 
-  <!-- ЭКРАН 2: КАК ПРОЙДЁТ 1,5 ЧАСА -->
+  <!-- ЭКРАН 2: КАК УСТРОЕНЫ 1,5 ЧАСА ЗАНЯТИЯ -->
   <section id="program">
     <div class="container">
-      <h2 class="section-title">Как пройдёт 1,5 часа</h2>
+      <h2 class="section-title">Как устроены 1,5 часа занятия</h2>
       <div class="title-swirl" aria-hidden="true">
-        <svg viewBox="0 0 140 16" fill="none">
-          <path d="M2 8H48C56 8 60 2 66 2C72 2 70 14 78 14C86 14 88 8 96 8H138" stroke="#C8A26A" stroke-width="1.2" stroke-linecap="round"/>
+        <svg viewBox="0 0 150 16" fill="none">
+          <path d="M2 8H52C60 8 64 2 70 2C76 2 74 14 82 14C90 14 92 8 100 8H148" stroke="#C8A26A" stroke-width="1.3" stroke-linecap="round"/>
         </svg>
       </div>
 
@@ -1194,7 +1357,7 @@
             <span class="step-circle">04</span>
             <h3>Парные трюки в дуэте</h3>
           </div>
-          <p>Простые поддержки, баланс в паре и финальная связка, которую снимем на видео.</p>
+          <p>Простые поддержки, баланс в паре и финальная связка, которую снимем на телефон.</p>
         </div>
       </div>
     </div>
@@ -1205,8 +1368,8 @@
     <div class="container">
       <h2 class="section-title">Наши наставники</h2>
       <div class="title-swirl" aria-hidden="true">
-        <svg viewBox="0 0 140 16" fill="none">
-          <path d="M2 8H48C56 8 60 2 66 2C72 2 70 14 78 14C86 14 88 8 96 8H138" stroke="#C8A26A" stroke-width="1.2" stroke-linecap="round"/>
+        <svg viewBox="0 0 150 16" fill="none">
+          <path d="M2 8H52C60 8 64 2 70 2C76 2 74 14 82 14C90 14 92 8 100 8H148" stroke="#C8A26A" stroke-width="1.3" stroke-linecap="round"/>
         </svg>
       </div>
 
@@ -1239,10 +1402,10 @@
   <!-- ЭКРАН 4: ФОРМА ОДЕЖДЫ -->
   <section id="safety">
     <div class="container">
-      <h2 class="section-title">Форма одежды<br>и техника безопасности</h2>
+      <h2 class="section-title">Форма одежды<br>и правила безопасности</h2>
       <div class="title-swirl" aria-hidden="true">
-        <svg viewBox="0 0 140 16" fill="none">
-          <path d="M2 8H48C56 8 60 2 66 2C72 2 70 14 78 14C86 14 88 8 96 8H138" stroke="#C8A26A" stroke-width="1.2" stroke-linecap="round"/>
+        <svg viewBox="0 0 150 16" fill="none">
+          <path d="M2 8H52C60 8 64 2 70 2C76 2 74 14 82 14C90 14 92 8 100 8H148" stroke="#C8A26A" stroke-width="1.3" stroke-linecap="round"/>
         </svg>
       </div>
 
@@ -1265,51 +1428,52 @@
     </div>
   </section>
 
-  <!-- ЭКРАН 5: СТОИМОСТЬ, РОЗЫГРЫШ VK, ЗАПИСЬ И FAQ -->
+  <!-- ЭКРАН 5: СТОИМОСТЬ, РОЗЫГРЫШ В ВК, ЗАПИСЬ И FAQ -->
   <section id="booking">
     <div class="container">
       <h2 class="section-title">Стоимость и запись</h2>
       <div class="title-swirl" aria-hidden="true">
-        <svg viewBox="0 0 140 16" fill="none">
-          <path d="M2 8H48C56 8 60 2 66 2C72 2 70 14 78 14C86 14 88 8 96 8H138" stroke="#C8A26A" stroke-width="1.2" stroke-linecap="round"/>
+        <svg viewBox="0 0 150 16" fill="none">
+          <path d="M2 8H52C60 8 64 2 70 2C76 2 74 14 82 14C90 14 92 8 100 8H148" stroke="#C8A26A" stroke-width="1.3" stroke-linecap="round"/>
         </svg>
       </div>
 
       <div class="card price-card">
         <div class="price-row">
           <span class="price-amount">3 000 ₽</span>
-          <span>• при записи и оплате до 7 января включительно</span>
+          <span>— при оплате до 7 января, 20:00</span>
         </div>
         <div class="price-row">
           <span class="price-amount">3 500 ₽</span>
-          <span>• 8 января в день мастер-класса (при наличии мест)</span>
+          <span>— после 7 января, 20:00 и в день мастер-класса (при наличии мест)</span>
         </div>
         <p class="price-note">
-          100% предоплата фиксирует место. При отказе менее чем за 24 часа — перенос или передача места за вычетом фактически понесённых расходов.
+          Место закрепляется после 100% оплаты. Оплата принимается единым платежом — полностью переводом/СБП или полностью наличными (без деления суммы). Передать место другому ребёнку можно без комиссии со стороны организаторов — взаиморасчёты между родителями, нам нужны данные нового участника. Перенос — по согласованию.
         </p>
+        <button type="button" class="terms-chip-btn" id="open-terms-chip">📄 Прочитать условия участия →</button>
       </div>
 
-      <!-- РОЗЫГРЫШ В VK -->
+      <!-- РОЗЫГРЫШ В ВК (чекбокс под кнопкой) -->
       <div class="giveaway-card">
-        <h3 class="giveaway-title">✦ Розыгрыш бесплатного<br>места в VK!</h3>
-
-        <label class="giveaway-check">
-          <input type="checkbox" name="giveaway" id="giveaway-checkbox" form="booking-form" />
-          <span>Участвую в розыгрыше ВКонтакте</span>
-        </label>
+        <h3 class="giveaway-title">✦ Розыгрыш бесплатного места в ВК</h3>
 
         <div class="giveaway-inner">
-          <div class="giveaway-badge">ВЫИГРАЙТЕ БЕСПЛАТНОЕ УЧАСТИЕ!</div>
-          <p>В нашем сообществе VK проходит розыгрыш бесплатного места на мастер-класс!</p>
-          <p class="giveaway-highlight">
-            Запишитесь сейчас, чтобы точно занять место в группе. Если вы выиграете в розыгрыше — мы полностью вернём вам оплату (100% возврат средств)!
+          <p>
+            В нашем сообществе ВКонтакте проходит розыгрыш бесплатного места на мастер-класс.<br>
+            Запишитесь сейчас, чтобы гарантировать место в группе — если победите, мы полностью вернём оплату.
           </p>
-          <a href="https://vk.com/maritm_vrn" target="_blank" rel="noopener" class="btn-vk">
-            <span>Перейти к розыгрышу в VK →</span>
-            <small>vk.com/maritm_vrn</small>
+
+          <a href="https://vk.com/maritm_vrn" target="_blank" rel="noopener" class="btn-vk-chip">
+            Перейти к розыгрышу в ВК → <span>(vk.com/maritm_vrn)</span>
           </a>
+
+          <label class="giveaway-check">
+            <input type="checkbox" name="giveaway" id="giveaway-checkbox" form="booking-form" />
+            <span>Я участвую в розыгрыше в ВК</span>
+          </label>
+
           <p class="giveaway-note">
-            Итоги розыгрыша подведём в сообществе. Количество мест ограничено, бронь гарантирует участие.
+            Нужно для быстрой проверки при подведении итогов. Отметка здесь не заменяет выполнение условий поста ВКонтакте.
           </p>
         </div>
       </div>
@@ -1332,7 +1496,7 @@
           <div class="form-row">
             <div class="form-group">
               <label for="child-age">Возраст ребёнка</label>
-              <input type="text" id="child-age" name="childAge" placeholder="7 лет" required />
+              <input type="text" id="child-age" name="childAge" placeholder="Например, 7 лет" required />
             </div>
             <div class="form-group">
               <label for="phone">Телефон</label>
@@ -1345,39 +1509,55 @@
             <input type="email" id="email" name="email" placeholder="example@mail.ru" required />
           </div>
 
+          <div class="form-group">
+            <label>Способ оплаты</label>
+            <div class="payment-toggle">
+              <label class="payment-option active" id="opt-online">
+                <input type="radio" name="paymentMethod" value="Онлайн (перевод/СБП)" checked />
+                <span>Онлайн-перевод / СБП</span>
+              </label>
+              <label class="payment-option" id="opt-cash">
+                <input type="radio" name="paymentMethod" value="Наличные" />
+                <span>Наличными</span>
+              </label>
+            </div>
+            <div class="cash-notice" id="cash-notice">
+              Оплата наличными — единым платежом (без деления на карту и наличку). Цена фиксируется по факту передачи денег: 3 000 ₽ до 7 января, 20:00, далее и в день МК — 3 500 ₽. Напишите в сообщения группы «МаРИТМ» ВКонтакте (<a href="https://vk.me/maritm_vrn" target="_blank" rel="noopener">vk.me/maritm_vrn</a>), когда удобно передать деньги — до оплаты заявка ждёт подтверждения, а после получения станет оплаченной.
+            </div>
+          </div>
+
           <label class="checkbox-label">
             <input type="checkbox" id="consent" required />
             <span>
-              Согласен(на) на обработку персональных данных •
-              <span class="terms-link" id="open-terms">Условия участия</span>
+              Согласен(на) на обработку персональных данных и принимаю
+              <span class="terms-link" id="open-terms">Условия участия ↗</span>
             </span>
           </label>
 
-          <button type="submit" class="btn-primary form-submit">ОТПРАВИТЬ ЗАЯВКУ — 3 000 ₽</button>
+          <button type="submit" class="btn-primary form-submit" id="submit-btn">ОТПРАВИТЬ ЗАЯВКУ</button>
 
           <p class="form-hint">
-            Заявка фиксируется после оплаты. Скриншот чека можно прикрепить на следующем шаге. Если вкладка случайно закроется — отправьте скриншот чека в VK:
+            Если выбрали онлайн-оплату — прикрепите скриншот чека на следующем шаге. Если вкладка случайно закроется, отправьте чек в сообщения сообщества ВКонтакте:
             <a href="https://vk.me/maritm_vrn" target="_blank" rel="noopener">vk.me/maritm_vrn</a>.
           </p>
         </form>
 
         <div class="thank-you" id="thank-you">
           <h3>Заявка принята!</h3>
-          <p>
-            Переведите сумму по реквизитам / QR-коду и прикрепите скриншот чека, чтобы зафиксировать место за ребёнком. Если вкладка случайно закроется — просто отправьте скриншот чека в VK:
-            <a href="https://vk.me/maritm_vrn" target="_blank" rel="noopener">vk.me/maritm_vrn</a>.
-          </p>
-          <div class="upload-box">
+          <p id="thank-you-text"></p>
+
+          <div class="upload-box" id="upload-box">
             <label for="receipt-file" style="text-align:center; margin-bottom:10px;">Прикрепить скриншот чека</label>
-            <input type="file" id="receipt-file" accept="image/*" />
+            <input type="file" id="receipt-file" accept="image/*" required />
             <div class="upload-status" id="upload-status"></div>
             <button type="button" class="btn-primary" id="upload-receipt-btn" style="display:none; max-width:260px; margin:12px auto 0; padding:12px 22px; font-size:13px;">ОТПРАВИТЬ ЧЕК</button>
           </div>
+
           <button type="button" class="btn-secondary" id="back-to-form">Вернуться к форме</button>
         </div>
       </div>
 
-      <!-- ЧАСТЫЕ ВОПРОСЫ (7 свёрнутых спойлеров) -->
+      <!-- ЧАСТЫЕ ВОПРОСЫ -->
       <div class="faq-section">
         <h2 class="section-title" style="margin-bottom:18px;">Частые вопросы</h2>
         <div class="faq-list">
@@ -1387,17 +1567,17 @@
               <span class="faq-icon">+</span>
             </summary>
             <div class="faq-answer">
-              Нет, формат открытый: подойдёт и ученикам других студий, и новичкам с нуля.
+              Нет, формат открытый — подойдёт ученикам других студий, новичкам и тем, кто начинает с нуля.
             </div>
           </details>
 
           <details class="faq-item">
             <summary class="faq-question">
-              <span>Возраст: основной фокус 5–10 лет, 11–12 по запросу</span>
+              <span>Возраст: основной фокус 5–10 лет, 11+ — по запросу</span>
               <span class="faq-icon">+</span>
             </summary>
             <div class="faq-answer">
-              По запросу 11–12 — уточняем при записи.
+              Основная программа рассчитана на детей 5–10 лет. Ребят от 11 лет и старше (включая подростков) тоже ждём — по предварительному запросу, уточняем детали при записи.
             </div>
           </details>
 
@@ -1407,7 +1587,7 @@
               <span class="faq-icon">+</span>
             </summary>
             <div class="faq-answer">
-              Если пространство зала позволяет — можно тихо наблюдать и снимать издалека, не отвлекая детей. Либо можно отойти на чай/кофе и вернуться за 15–20 минут до конца на съёмку дуэтов и фото с тренерами.
+              Если пространство зала позволяет — можно тихо наблюдать и снимать издалека, не отвлекая детей. Вы также можете отойти на чай или кофе и вернуться за 15–20 минут до конца — на съёмку дуэтов и фото с тренерами.
             </div>
           </details>
 
@@ -1417,7 +1597,27 @@
               <span class="faq-icon">+</span>
             </summary>
             <div class="faq-answer">
-              При большом количестве заявок откроем второй поток.
+              Можно записаться в лист ожидания / резерв: если освободится место или мы откроем дополнительный поток, обязательно свяжемся с вами.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Как работает бронь и от чего зависит цена?</span>
+              <span class="faq-icon">+</span>
+            </summary>
+            <div class="faq-answer">
+              Бесплатной брони нет — место закрепляется после 100% оплаты. Цена зависит от даты платежа: 3 000 ₽ до 7 января, 20:00, после и в день МК — 3 500 ₽ (при наличии мест).
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Как можно оплатить участие?</span>
+              <span class="faq-icon">+</span>
+            </summary>
+            <div class="faq-answer">
+              Оплата принимается единым платежом — полностью онлайн-переводом / СБП или полностью наличными (без деления суммы). При оплате наличными напишите в сообщения группы «МаРИТМ» ВКонтакте (<a href="https://vk.me/maritm_vrn" target="_blank" rel="noopener">vk.me/maritm_vrn</a>), когда принесёте деньги; цена фиксируется по факту передачи, а после подтверждения заявка отмечается как оплаченная.
             </div>
           </details>
 
@@ -1427,31 +1627,25 @@
               <span class="faq-icon">+</span>
             </summary>
             <div class="faq-answer">
-              <p>100% предоплата фиксирует место в группе. Если планы изменятся — вы можете бесплатно передать место другому ребёнку или перенести оплату на следующий поток, предупредив нас не позднее чем за 24 часа до начала МК (до 7 января, 18:00).</p>
-              <p>При запросе возврата деньги возвращаются на ту же карту или по СБП в течение 3 рабочих дней, за вычетом фактически понесённых расходов по заявке (банковские комиссии и уже напечатанные именные материалы).</p>
+              Передать место другому ребёнку можно без комиссии со стороны организаторов: взаиморасчёты родители ведут между собой сами, а нам нужно прислать данные нового участника (в том числе для именного сертификата). Перенос возможен по согласованию с организаторами. При запросе возврата деньги возвращаются в течение 3 рабочих дней за вычетом фактически понесённых расходов по заявке (банковские комиссии и уже напечатанные именные материалы).
             </div>
           </details>
 
           <details class="faq-item">
             <summary class="faq-question">
-              <span>Что делать, если я оплатил(а), а потом выиграл(а) место в розыгрыше VK?</span>
+              <span>Что делать, если я оплатил(а), а потом выиграл(а) место в розыгрыше ВКонтакте?</span>
               <span class="faq-icon">+</span>
             </summary>
             <div class="faq-answer">
-              Мы оформим полный возврат стоимости билета на вашу карту / по СБП в течение 3 рабочих дней и аннулируем чек.
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary class="faq-question">
-              <span>До какого момента действует цена 3 000 ₽?</span>
-              <span class="faq-icon">+</span>
-            </summary>
-            <div class="faq-answer">
-              Цена фиксируется по дате оплаты, а не брони. Оплата до 7 января включительно — 3 000 ₽, в день МК (8 января) — 3 500 ₽ при наличии свободных мест.
+              Мы полностью вернём вам стоимость участия. Для онлайн-оплат возврат идёт на карту / по СБП в течение 3 рабочих дней (при необходимости аннулируем чек); для наличных — возврат оформляется наличными по договорённости.
             </div>
           </details>
         </div>
+
+        <p class="adults-note">
+          Если будет большой запрос на мастер-класс для взрослых — с радостью проведём отдельный поток.
+          Напишите нам <a href="https://vk.me/maritm_vrn" target="_blank" rel="noopener">ВКонтакте</a>, чтобы мы понимали интерес.
+        </p>
       </div>
     </div>
   </section>
@@ -1467,6 +1661,9 @@
       <a href="https://vk.me/maritm_vrn" target="_blank" rel="noopener">vk.me/maritm_vrn</a> •
       <a href="tel:89805452515">8-980-545-25-15</a>
     </div>
+    <p class="footer-adults">
+      Если будет большой запрос на мастер-класс для взрослых — с радостью проведём отдельный поток. Напишите нам ВКонтакте, чтобы мы понимали интерес.
+    </p>
     <div class="footer-dev">
       Разработка сайтов и лендингов:
       <a href="https://t.me/LazyAniNeko" target="_blank" rel="noopener">@LazyAniNeko</a>
@@ -1480,27 +1677,24 @@
       <h3 id="terms-title">Условия участия</h3>
 
       <h4>1. Бронирование и оплата</h4>
-      <ul>
-        <li>Место в группе закрепляется за участником после 100% предоплаты и отправки скриншота чека (на экране после заявки или в сообщения сообщества VK: vk.me/maritm_vrn).</li>
-      </ul>
+      <p>
+        Место закрепляется после 100% оплаты единым платежом (онлайн-переводом / СБП с отправкой скриншота чека либо наличными — при выборе наличных напишите в сообщения группы «МаРИТМ» ВКонтакте (<a href="https://vk.me/maritm_vrn" target="_blank" rel="noopener">vk.me/maritm_vrn</a>), когда передадите деньги; до получения заявка ждёт оплаты, после подтверждения становится оплаченной).
+      </p>
 
-      <h4>2. Изменение планов, перенос и возврат</h4>
-      <ul>
-        <li>Передача места: если ребёнок не сможет прийти, место можно в любой момент бесплатно передать другому участнику, просто предупредив организаторов.</li>
-        <li>Перенос: при отказе можно перенести оплату на следующий поток мастер-класса.</li>
-        <li>Возврат: при отказе от участия возврат средств осуществляется за вычетом фактически понесённых расходов по конкретной заявке (банковские комиссии за перевод и именные материалы, уже изготовленные/отправленные в печать под ребёнка до момента отмены).</li>
-      </ul>
+      <h4>2. Передача места, перенос и возврат</h4>
+      <p>
+        Передать место другому участнику можно без комиссии со стороны организаторов (расчёты между родителями, нам нужно предупреждение и данные нового участника). Перенос — по согласованию. Возврат — в течение 3 рабочих дней за вычетом фактически понесённых расходов по заявке (комиссии и уже изготовленные именные материалы).
+      </p>
 
       <h4>3. Безопасность и допуск</h4>
-      <ul>
-        <li>К занятию допускаются участники в подходящей форме одежды (закрытый комбинезон или лосины + облегающая кофта с длинным рукавом, без украшений, волосы собраны в пучок/косу).</li>
-        <li>Работа на снаряде выполняется строго босиком и без перчаток.</li>
-      </ul>
+      <p>
+        Закрытый комбинезон или лосины + облегающая кофта с длинным рукавом, без украшений, волосы в пучке/косе; работа на кольце строго босиком и без перчаток.
+      </p>
 
       <h4>4. Фото- и видеосъёмка</h4>
-      <ul>
-        <li>Родители могут тихо наблюдать и снимать издалека (если позволяет зал) либо вернуться за 15–20 минут до конца на съёмку финальных связок и общие фото с тренерами.</li>
-      </ul>
+      <p>
+        Съёмка дуэтов на телефон тренеров/родителей (входит в формат). Можно тихо снимать издалека или вернуться за 15–20 минут до конца на съёмку финальных связок и фото с тренерами.
+      </p>
     </div>
   </div>
 
@@ -1513,7 +1707,7 @@
   </div>
 
   <script>
-    // Красивый плавный снег по всей странице
+    // Заметный плавный снег по всей странице
     (function () {
       const canvas = document.getElementById('snow-canvas');
       if (!canvas) return;
@@ -1526,16 +1720,16 @@
       }
 
       function createFlakes() {
-        const count = Math.min(75, Math.floor((width * height) / 14000));
+        const count = Math.min(95, Math.floor((width * height) / 10500));
         flakes = Array.from({ length: count }, () => ({
           x: Math.random() * width,
           y: Math.random() * height,
-          r: Math.random() * 2.8 + 1.2,
-          speed: Math.random() * 0.7 + 0.35,
-          swayAmp: Math.random() * 0.6 + 0.2,
-          swaySpeed: Math.random() * 0.015 + 0.005,
+          r: Math.random() * 3.4 + 1.5,
+          speed: Math.random() * 0.85 + 0.45,
+          swayAmp: Math.random() * 0.75 + 0.25,
+          swaySpeed: Math.random() * 0.016 + 0.006,
           phase: Math.random() * Math.PI * 2,
-          alpha: Math.random() * 0.55 + 0.3
+          alpha: Math.random() * 0.55 + 0.4
         }));
       }
 
@@ -1546,12 +1740,12 @@
           f.y += f.speed;
           f.x += Math.sin(f.phase) * f.swayAmp;
 
-          if (f.y > height + 6) {
-            f.y = -6;
+          if (f.y > height + 8) {
+            f.y = -8;
             f.x = Math.random() * width;
           }
-          if (f.x > width + 6) f.x = -6;
-          if (f.x < -6) f.x = width + 6;
+          if (f.x > width + 8) f.x = -8;
+          if (f.x < -8) f.x = width + 8;
 
           const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r);
           grad.addColorStop(0, `rgba(255, 255, 255, ${f.alpha})`);
@@ -1592,13 +1786,15 @@
       });
     }
 
-    // Модальное окно «Условия участия»
+    // Модальное окно «Условия участия» (из чекбокса и кнопки-чипа под ценами)
     const termsModal = document.getElementById('terms-modal');
-    document.getElementById('open-terms').addEventListener('click', (e) => {
+    function openTermsModal(e) {
       e.preventDefault();
       e.stopPropagation();
       termsModal.classList.add('open');
-    });
+    }
+    document.getElementById('open-terms').addEventListener('click', openTermsModal);
+    document.getElementById('open-terms-chip').addEventListener('click', openTermsModal);
     document.getElementById('close-terms').addEventListener('click', () => {
       termsModal.classList.remove('open');
     });
@@ -1618,7 +1814,6 @@
       if (e.target === lightboxModal) lightboxModal.classList.remove('open');
     });
 
-    // Закрытие модалок по Esc
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         termsModal.classList.remove('open');
@@ -1626,24 +1821,63 @@
       }
     });
 
+    // Переключатель способа оплаты
+    const optOnline = document.getElementById('opt-online');
+    const optCash = document.getElementById('opt-cash');
+    const cashNotice = document.getElementById('cash-notice');
+    const receiptInput = document.getElementById('receipt-file');
+    const uploadBox = document.getElementById('upload-box');
+
+    function getSelectedPayment() {
+      const checked = document.querySelector('input[name="paymentMethod"]:checked');
+      return checked ? checked.value : 'Онлайн (перевод/СБП)';
+    }
+
+    function updatePaymentUI() {
+      const isCash = getSelectedPayment() === 'Наличные';
+      optOnline.classList.toggle('active', !isCash);
+      optCash.classList.toggle('active', isCash);
+      cashNotice.classList.toggle('visible', isCash);
+
+      if (isCash) {
+        receiptInput.removeAttribute('required');
+        uploadBox.style.display = 'none';
+      } else {
+        receiptInput.setAttribute('required', 'required');
+        uploadBox.style.display = 'block';
+      }
+    }
+
+    document.querySelectorAll('input[name="paymentMethod"]').forEach((radio) => {
+      radio.addEventListener('change', updatePaymentUI);
+    });
+    updatePaymentUI();
+
     // Отправка заявки и чека в Google Таблицу + Google Диск
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwnGvgrF4WWX5J8JAzB4u2ktbrY0CzFXmJTEgcwYahk5Rpv1Q39Cv41OdkTquhs0LIf/exec';
     const form = document.getElementById('booking-form');
+    const submitBtn = document.getElementById('submit-btn');
     const thankYou = document.getElementById('thank-you');
+    const thankYouText = document.getElementById('thank-you-text');
     const backBtn = document.getElementById('back-to-form');
-    const receiptInput = document.getElementById('receipt-file');
     const uploadBtn = document.getElementById('upload-receipt-btn');
     const uploadStatus = document.getElementById('upload-status');
 
     let lastPhone = '';
     let lastEmail = '';
+    let isSubmitting = false;
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const submitBtn = form.querySelector('button[type="submit"]');
+      if (isSubmitting) return;
+
+      isSubmitting = true;
       const originalText = submitBtn.textContent;
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Отправляем...';
+      submitBtn.textContent = 'ОТПРАВЛЯЕМ...';
+
+      const paymentMethod = getSelectedPayment();
+      const isCash = paymentMethod === 'Наличные';
 
       lastPhone = document.getElementById('phone').value.trim();
       lastEmail = document.getElementById('email').value.trim();
@@ -1655,6 +1889,7 @@
       params.append('phone', lastPhone);
       params.append('email', lastEmail);
       params.append('giveaway', document.getElementById('giveaway-checkbox').checked ? 'on' : 'off');
+      params.append('paymentMethod', paymentMethod);
 
       fetch(SCRIPT_URL, {
         method: 'POST',
@@ -1664,13 +1899,25 @@
         .then(() => {
           form.style.display = 'none';
           thankYou.classList.add('visible');
+          updatePaymentUI();
+
+          if (isCash) {
+            thankYouText.innerHTML =
+              'Вы выбрали оплату <strong>наличными</strong>. Напишите в сообщения группы «МаРИТМ» ВКонтакте (<a href="https://vk.me/maritm_vrn" target="_blank" rel="noopener">vk.me/maritm_vrn</a>), когда удобно передать деньги — до оплаты заявка ждёт подтверждения, а после получения станет оплаченной.';
+          } else {
+            thankYouText.innerHTML =
+              'Переведите сумму по реквизитам / QR-коду и прикрепите скриншот чека, чтобы зафиксировать место за ребёнком. Если вкладка случайно закроется — просто отправьте скриншот чека в сообщения ВКонтакте: <a href="https://vk.me/maritm_vrn" target="_blank" rel="noopener">vk.me/maritm_vrn</a>.';
+          }
+
           submitBtn.disabled = false;
           submitBtn.textContent = originalText;
+          isSubmitting = false;
         })
         .catch(() => {
           submitBtn.disabled = false;
           submitBtn.textContent = originalText;
-          alert('Не удалось отправить заявку. Попробуй ещё раз или напиши в VK.');
+          isSubmitting = false;
+          alert('Не удалось отправить заявку. Попробуй ещё раз или напиши ВКонтакте.');
         });
     });
 
@@ -1693,7 +1940,11 @@
 
     uploadBtn.addEventListener('click', () => {
       const file = receiptInput.files[0];
-      if (!file) return;
+      if (!file) {
+        uploadStatus.classList.add('error');
+        uploadStatus.textContent = 'Сначала выбери скриншот чека.';
+        return;
+      }
 
       uploadBtn.disabled = true;
       uploadBtn.textContent = 'ЗАГРУЖАЕМ...';
@@ -1727,7 +1978,7 @@
             uploadBtn.disabled = false;
             uploadBtn.textContent = 'ОТПРАВИТЬ ЧЕК';
             uploadStatus.classList.add('error');
-            uploadStatus.textContent = 'Не удалось отправить чек. Попробуй ещё раз или скинь его в VK.';
+            uploadStatus.textContent = 'Не удалось отправить чек. Попробуй ещё раз или скинь его ВКонтакте.';
           });
       };
       reader.onerror = () => {
