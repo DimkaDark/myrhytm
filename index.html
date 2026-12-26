@@ -56,7 +56,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Фоновые облачка по всей странице (лёгкие, без нагрузки на мобилки) */
+    /* Фоновые облачка по всей странице */
     .bg-clouds {
       position: fixed;
       inset: 0;
@@ -248,7 +248,6 @@
       margin-bottom: 16px;
     }
 
-    /* Бейдж строго в одну строку без съезда звёздочки */
     .hero-eyebrow {
       display: inline-flex;
       align-items: center;
@@ -725,7 +724,6 @@
       margin-bottom: 12px;
     }
 
-    /* Аккуратная кнопка-чип ВК */
     .btn-vk-chip {
       display: inline-flex;
       align-items: center;
@@ -834,7 +832,6 @@
       border-color: var(--accent);
     }
 
-    /* Переключатель способа оплаты */
     .payment-toggle {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1786,7 +1783,7 @@
       });
     }
 
-    // Модальное окно «Условия участия» (из чекбокса и кнопки-чипа под ценами)
+    // Модальное окно «Условия участия»
     const termsModal = document.getElementById('terms-modal');
     function openTermsModal(e) {
       e.preventDefault();
@@ -1899,6 +1896,10 @@
         .then(() => {
           form.style.display = 'none';
           thankYou.classList.add('visible');
+          uploadStatus.textContent = '';
+          uploadStatus.classList.remove('error');
+          uploadBtn.style.display = 'none';
+          receiptInput.value = '';
           updatePaymentUI();
 
           if (isCash) {
@@ -1924,6 +1925,10 @@
     backBtn.addEventListener('click', () => {
       thankYou.classList.remove('visible');
       form.style.display = 'block';
+      uploadStatus.textContent = '';
+      uploadStatus.classList.remove('error');
+      uploadBtn.style.display = 'none';
+      receiptInput.value = '';
     });
 
     receiptInput.addEventListener('change', (e) => {
@@ -1954,17 +1959,19 @@
       const reader = new FileReader();
       reader.onload = () => {
         const base64Data = reader.result.split(',')[1];
-        const params = new URLSearchParams();
-        params.append('action', 'uploadReceipt');
-        params.append('fileName', file.name);
-        params.append('mimeType', file.type || 'image/jpeg');
-        params.append('fileData', base64Data);
-        params.append('phone', lastPhone);
-        params.append('email', lastEmail);
+        const payload = JSON.stringify({
+          action: 'uploadReceipt',
+          fileName: file.name,
+          mimeType: file.type || 'image/jpeg',
+          fileData: base64Data,
+          phone: lastPhone,
+          email: lastEmail
+        });
 
         fetch(SCRIPT_URL, {
           method: 'POST',
-          body: params,
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: payload,
           mode: 'no-cors'
         })
           .then(() => {
